@@ -150,7 +150,7 @@ print('people', len(people), 'cities used', len(used))
 for k, v in sorted(used.items(), key=lambda kv: -(len(kv[1]['b']) + len(kv[1]['l']) + len(kv[1]['d']))):
     print(' ', v['he'], len(v['b']), len(v['l']), len(v['d']))
 tpl = io.open(M + '/template.html', encoding='utf-8').read()
-cfg = {kk: CFG[kk] for kk in ('view', 'lim')}
+cfg = {kk: CFG[kk] for kk in ('view', 'lim', 'cluster', 'phoneView') if kk in CFG}
 html = (tpl.replace('/*DATA*/[]', json.dumps(list(used.values()), ensure_ascii=False))
            .replace('/*LAND*/{}', io.open(M + '/land.json', encoding='utf-8').read())
            .replace('/*CFG*/{}', json.dumps(cfg))
