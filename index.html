@@ -1592,7 +1592,7 @@ renderBranches('father'); renderBranches('mother'); renderBranches('esti');
   [['father','מצד אבא'],['mother','מצד אמא'],['esti','הצד של אסתי']].forEach(([side,lab])=>{ if(!(BR[side]||[]).length) return; const g=document.createElement('optgroup'); g.label=lab;
     BR[side].forEach((br,i)=>{ const o=document.createElement('option'); o.value=side+':'+i; o.textContent='אילן '+br.t; g.append(o); }); s.append(g); });
   s.addEventListener('change',()=>{ const v=s.value; if(!v) return; const [side,i]=v.split(':'); s.value=''; openTree(side,BR[side][+i],s); }); })();
-document.getElementById('tvmap').addEventListener('click',()=>{ if(TV.br&&TV.br.map) location.href=TV.br.map; });
+document.getElementById('tvmap').addEventListener('click',()=>{ if(TV.br&&TV.br.map) location.href=(location.protocol==='file:'?'https://toibisj.github.io/family-tree/':'')+TV.br.map; /* a local copy (Dropbox) has no map folder: open the map on the site */ });
 // a link ending in #tree=<name> (for example from the city map) opens that tree straight away
 window.addEventListener('load',()=>{ const m=decodeURIComponent(location.hash||'').match(/^#tree=(.+)$/); if(!m) return; for(const sd in BR){ const b=(BR[sd]||[]).find(x=>x.t===m[1]); if(b){ history.replaceState(null,'',location.pathname+location.search); openTree(sd,b,null); return; } } });
 ['father','mother','first','final','kids','dotanfam','adifam'].forEach(renderCore);
