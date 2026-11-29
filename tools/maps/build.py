@@ -93,7 +93,7 @@ def find(text):
             sa = max(s.rfind('←', 0, j), s.rfind('·', 0, j), 0)
             ends = [x for x in (s.find('←', j), s.find('·', j)) if x >= 0]
             seg = s[sa:(min(ends) if ends else len(s))]
-            unc = any(w in seg for w in UNC)
+            unc = any(w in seg for w in UNC) or len(C[k]) > 5  # a 6th item in cities.py marks an uncertain identification
             res.append((k, unc, j)); s = s[:j] + '#' * len(al) + s[j+len(al):]; i = j + len(al)
     return [(k, u) for k, u, j in sorted(res, key=lambda x: x[2])]
 
