@@ -1,9 +1,10 @@
-# key: (Hebrew name, foreign name, lat, lon, [aliases])
+# key: (Hebrew name, foreign name, lat, lon, [aliases])  — an optional 6th item (1) marks an uncertain identification: the map shows it as uncertain
 C = {
  'frankfurt':('פרנקפורט','Frankfurt am Main',50.111,8.682,['פרנקפורט']),
  'nurnberg':('נירנברג','Nürnberg',49.454,11.077,['נירנברג']),
  'esslingen':('עסלינגן','Esslingen',48.739,9.307,['עסלינגן']),
  'quedlinburg':('קוודלינבורג','Quedlinburg',51.789,11.147,['קוודלינבורג']),
+ 'vilzbach':('וילצבאך','Vilzbach (Mainz)',49.994,8.282,['וילצבאך']),
  'mainz':('מיינץ','Mainz',49.993,8.247,['מיינץ']),
  'worms':('וורמס','Worms',49.632,8.359,['וורמס','מוורמס']),
  'bingen':('בינגן','Bingen',49.967,7.899,['בינגן']),
@@ -58,6 +59,7 @@ C = {
  'mihalyhaza':('מיהאיהאזה','Mihályháza',47.306,17.339,['Mihályháza']),
  'siret':('סירט','Siret',47.953,26.066,['סירט']),
  'kisvarda':('קליינווארדיין','Kleinwardein (Kisvárda)',48.217,22.083,['קליינווארדיין']),
+ 'pap':('פאפ','Pap (Szabolcs)',48.067,22.233,['Papp'],1),
  'bezded':('בזדד','Bezdéd (Tiszabezdéd)',48.367,22.150,['בזדד']),
  'schlaining':('שליינינג','Stadtschlaining',47.324,16.280,['שליינינג']),
  'uman':('אומן','Uman',48.749,30.221,['אומן']),
