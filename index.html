@@ -1784,7 +1784,7 @@ if(VSET){ GAL.forEach(sec=>{ sec.i=sec.i.filter(it=>(it.p||[]).some(p=>VSET.has(
     box.classList.toggle('zoomed',z>1||(sameW&&over()));
     box.scrollLeft=ox*li.offsetWidth-(cx-r.left); box.scrollTop=oy*li.offsetHeight-(cy-r.top);
   }
-  li.addEventListener('load',()=>{ zoomTo(1); if(sameW) box.scrollTop=0; });
+  li.addEventListener('load',()=>{ zoomTo(svgMode&&sameW?.85:1); if(sameW) box.scrollTop=0; }); // city maps open at 85%
   window.addEventListener('resize',()=>{ if(!lb.hidden) zoomTo(z); });
   document.getElementById('lbin').addEventListener('click',()=>zoomTo(z*1.5));
   document.getElementById('lbout').addEventListener('click',()=>zoomTo(z/1.5));
