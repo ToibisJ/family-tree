@@ -1811,7 +1811,7 @@ if(VSET){ GAL.forEach(sec=>{ sec.i=sec.i.filter(it=>(it.p||[]).some(p=>VSET.has(
   const pv=document.getElementById('lbprev'), nx=document.getElementById('lbnext'); let svgMode=false, openZ=.85; // data-lbz on a map svg: its own opening size
   window.openSvgLB=(svg,cap,btn)=>{ const c=svg.cloneNode(true); /* data-lbvb: the part of the map shown large */ if(c.dataset.lbvb) c.setAttribute('viewBox',c.dataset.lbvb); c.querySelectorAll('[data-lbshow]').forEach(e=>e.removeAttribute('display')); c.querySelectorAll('[data-lbhide]').forEach(e=>e.setAttribute('display','none')); const vb=(c.getAttribute('viewBox')||'0 0 400 300').split(/[ ,]+/).map(Number);
     c.setAttribute('xmlns','http://www.w3.org/2000/svg'); c.setAttribute('width',2000); c.setAttribute('height',Math.round(2000*vb[3]/vb[2])); c.removeAttribute('style'); c.setAttribute('style','color:#1d2430;font-family:Arial,sans-serif;background:#fff');
-    openZ=+(c.dataset.lbz||.85); sameW=[...c.querySelectorAll('circle')].some(q=>Math.abs(q.getAttribute('r')*400/vb[2]-6.5)<.05);
+    openZ=+(c.dataset.lbz||.85); sameW=!!c.dataset.lbz||[...c.querySelectorAll('circle')].some(q=>Math.abs(q.getAttribute('r')*400/vb[2]-6.5)<.05);
     svgMode=true; pv.hidden=nx.hidden=true; from=btn; z=1; zl.textContent='100%'; li.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(c.outerHTML); li.alt=cap; lc.textContent=cap; lb.hidden=false; document.getElementById('lbclose').focus(); };
   function closeLB(){ lb.hidden=true; li.removeAttribute('src'); if(svgMode){ svgMode=sameW=false; pv.hidden=nx.hidden=false; } if(from) from.focus(); }
   document.getElementById('lbclose').addEventListener('click',closeLB);
